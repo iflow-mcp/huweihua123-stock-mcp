@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_huweihua123-stock-mcp"
+version = "0.1.0"
+description = "A comprehensive MCP server for financial market data, technical analysis, and fundamental research"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "huweihua123"}
+]
+keywords = ["mcp", "stock", "finance", "trading", "technical-analysis"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "fastmcp>=2.13.1",
+    "fastapi>=0.121.3",
+    "uvicorn>=0.38.0",
+    "pydantic>=2.12.4",
+    "pydantic-settings>=2.12.0",
+    "httpx>=0.28.1",
+    "aiocache>=0.12.3",
+    "redis>=7.1.0",
+    "akshare>=1.17.87",
+    "tushare>=1.4.24",
+    "baostock>=0.8.9",
+    "yfinance>=1.0",
+    "ccxt>=4.5.20",
+    "pandas>=2.3.3",
+    "numpy>=2.3.5",
+    "dependency-injector>=4.48.2",
+    "structlog>=25.5.0",
+    "asyncpg>=0.30.0",
+    "edgartools>=3.0.4",
+    "tenacity>=8.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.4.2",
+    "pytest-asyncio>=0.24.0",
+]
+
+[project.scripts]
+stock-mcp = "src.stdio_server:main"
+
+[project.urls]
+Homepage = "https://github.com/huweihua123/stock-mcp"
+Repository = "https://github.com/huweihua123/stock-mcp"
+Issues = "https://github.com/huweihua123/stock-mcp/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+exclude = ["tests*", "docs*"]
+
+[tool.setuptools.package-data]
+"src.server" = ["py.typed"]
